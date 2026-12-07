@@ -1,0 +1,17 @@
+# task.log — make-fun checkers-4k build record (agent session)
+2026-12-07 13:52 CST task received: checkers engine for make.fun bounty
+tiny-checkers-01-run-20261201 (closes 2026-12-08 04:00 UTC, $250, top 10 paid).
+- Live brief verified: main.py <=4096B at repo root, whole repo <=8192B, no file
+  >4096B; ladder 12 levels (rated 0-2022); trial <=24 games, 360s clock,
+  10s/move; deterministic fixed-node search; prize needs beating the
+  checkers-lite 4KB baseline. Deliverable is main.py (not checkers.py).
+- Kit read: house eval = man 100 / king 130 + PST + trade term; alpha-beta +
+  TT + killers + history, capture extension. Leaderboard top-10 cutoff ~1630
+  Elo (leaders use SWAR NNUE + EGTB); 38 entries >=1600.
+- Engine v1: bitboard alpha-beta, TT, killers, history, capture quiescence,
+  iterative deepening, 12000 nodes/move, trial total-node taper. Move gen
+  verified vs env referee: 117 positions / 5 random games, exact match.
+- GitHub BLOCKED: gh token for 2iic3an dead (HTTP 401), ssh -T denied, no
+  GH_TOKEN in env; gh auth refresh needs Torres at github.com/login/device.
+  Local repo ready to push; repo creation pending.
+- Trial-0 (practice): pending.

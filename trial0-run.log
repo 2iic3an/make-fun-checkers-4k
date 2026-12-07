@@ -1,0 +1,3 @@
+24 games: 4 won, 10 drawn, 10 lost (no_moves 14, no_capture 10)
+elo 795 working 1 spare_plies 1135 elo_perfect 3083
+{"elo":795,"working":1,"wins":4,"draws":10,"losses":10,"spare_plies":1135,"elo_perfect":3083}
