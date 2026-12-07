@@ -1,3 +1,14 @@
 state-trial*
 trial*-run.log
+trial-*.log
+trial-d4*.log
 run_trial.sh
+run_trial_d4.sh
+run_all.sh
+run_bc.sh
+run_all.log
+run_bc.log
+main_*.py
+dump_*.py
+results-*
+trial0-*.log

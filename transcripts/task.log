@@ -1,17 +1,28 @@
-# task.log — make-fun checkers-4k build record (agent session)
-2026-12-07 13:52 CST task received: checkers engine for make.fun bounty
-tiny-checkers-01-run-20261201 (closes 2026-12-08 04:00 UTC, $250, top 10 paid).
-- Live brief verified: main.py <=4096B at repo root, whole repo <=8192B, no file
-  >4096B; ladder 12 levels (rated 0-2022); trial <=24 games, 360s clock,
-  10s/move; deterministic fixed-node search; prize needs beating the
-  checkers-lite 4KB baseline. Deliverable is main.py (not checkers.py).
-- Kit read: house eval = man 100 / king 130 + PST + trade term; alpha-beta +
-  TT + killers + history, capture extension. Leaderboard top-10 cutoff ~1630
-  Elo (leaders use SWAR NNUE + EGTB); 38 entries >=1600.
-- Engine v1: bitboard alpha-beta, TT, killers, history, capture quiescence,
-  iterative deepening, 12000 nodes/move, trial total-node taper. Move gen
-  verified vs env referee: 117 positions / 5 random games, exact match.
-- GitHub BLOCKED: gh token for 2iic3an dead (HTTP 401), ssh -T denied, no
-  GH_TOKEN in env; gh auth refresh needs Torres at github.com/login/device.
-  Local repo ready to push; repo creation pending.
-- Trial-0 (practice): pending.
+# task.log — make.fun checkers-4k build record (agent session)
+2026-12-07 task: checkers engine, bounty tiny-checkers-01-run-20261201
+(closes 2026-12-08 04:00 UTC, $250, top 10 paid).
+Brief: main.py <=4096B at repo root, whole repo <=8192B; ladder 12 levels
+(0-2022 Elo); trial <=24 games, 360s clock, 10s/move; deterministic
+fixed-node search; prize needs beating the checkers-lite 4KB baseline.
+Kit: house eval = man 100/king 130 + PST + trade; alpha-beta + TT +
+killers + history, capture extension. Top-10 cutoff ~1630 Elo.
+Engine: 32-sq bitboards, alpha-beta + TT + killers + history, capture
+quiescence, iterative deepening, 12000 nodes/move, house eval + leaf
+mobility (+n+4). Move gen exact vs env referee on 500 random positions
+(1894 moves) + 117 game positions. Eval/PST/STEP identical to house.
+ROOT-CAUSE BUG FOUND 2026-12-07: root ranked moves by (score, packed)
+after a narrowing alpha window; fail-high moves returned the bound
+(-3) tied with the true best, and the packed-value tie-break picked a
+terrible move (e.g. a3b4, true -108, over a1b2, -3). Fix: track best by
+strict improvement only (iter_best), so only exact scores win.
+RESULTS (practice trial-0, Mac env + scorer):
+v1 795 (W4 D10 L10); no-taper 778; TT-clear 635; 35k nodes 773 (but
+timed out 362s); pure eval 697; TT-clear only 29% vs depth-4;
+fixed depth-8 (buggy LIMIT init) lost 5 straight.
+AFTER FIX (varI): vs depth-4 only W22 D2 L0; trial-0 Elo 1242
+(W4 D13 L7). 20000 nodes: 1250 (W5 D14 L5, 271s). 2x mobility: 1233.
+Packaged final (lzma-9+base85, golfed): 3687B, trial-0 Elo 1209
+(W2 D19 L3, 153s); trial-1 pending. ~house depth-8 level (1235).
+GitHub BLOCKED: gh token for 2iic3an dead (401), ssh denied, no
+GH_TOKEN; re-auth needs Torres at github.com/login/device. Local
+repo ready to push. NOT submitted to make.fun (no account).
